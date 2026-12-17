@@ -1,0 +1,12 @@
+{
+  "context": {
+    "fileName": ["AGENTS.md"]
+  },
+  "mcpServers": {
+    "my-project": {
+      "command": "node",
+      "args": ["mcp-server/server.js"],
+      "env": { "CLUB_SESSION_TOKEN": "$CLUB_SESSION_TOKEN" }
+    }
+  }
+}

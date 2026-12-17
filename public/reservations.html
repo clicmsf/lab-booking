@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My bookings | LabSpace</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><span class="eyebrow">LABSPACE / CAMPUS LABS</span><h1>My bookings</h1></div>
+      <button id="logout" class="secondary" type="button">Sign out</button>
+    </header>
+    <nav class="page-nav" aria-label="LabSpace">
+      <a href="/events">Available lab sessions</a>
+      <a href="/reservations" aria-current="page">My bookings</a>
+    </nav>
+    <div class="toolbar"><p id="message" class="message" role="status">Loading bookings...</p>
+    <button id="retry" class="secondary" type="button">Refresh bookings</button></div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <section id="reservations" class="grid" aria-label="Your booked workstations" aria-busy="true"></section>
+  </main>
+  <script src="/reservations-client.mjs" type="module"></script>
+</body>
+</html>

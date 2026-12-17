@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | LabSpace</title><link rel="stylesheet" href="/styles.css"></head>
+<body data-google="disabled" data-github="disabled"><main class="shell narrow"><header><span class="eyebrow">LABSPACE / CAMPUS LABS</span><h1>Sign in</h1><p>Sign in to find a lab session and book your workstation.</p></header>
+<section class="panel"><form id="login-form"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required minlength="8"><button type="submit">Sign in</button><p id="message" class="message" role="status"></p></form>
+<div class="provider-options">
+  <form class="google-option" action="/api/auth/google"><button class="secondary">Sign in with Google</button></form>
+  <form class="github-option" action="/api/auth/github"><button class="secondary">Sign in with GitHub</button></form>
+  <p>First time using one of these accounts? Sign in with your password and link it first.</p>
+</div>
+<p class="provider-unavailable">Provider sign-in is unavailable. You can still sign in with your password.</p>
+<p id="provider-message" role="status" hidden></p>
+</section></main><script type="module" src="/app.js" defer></script></body></html>

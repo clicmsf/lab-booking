@@ -1,0 +1,33 @@
+{
+  "name": "lab-booking",
+  "version": "1.0.0",
+  "description": "This repository is your workspace for the whole course: Exercise 1 in `mcp-server/`, and your project (Exercises 2–5) in the rest of it. Everything runs in your browser through GitHub Codespaces, so nothing needs to be installed on your laptop.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "mcp": "node --env-file-if-exists=.env mcp-server/server.js",
+    "start": "node --env-file-if-exists=.env src/server.mjs",
+    "setup": "node --env-file-if-exists=.env scripts/seed-account.mjs",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include='src/services/**' --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 && node --test --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-lines=80"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clicmsf/lab-booking.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/clicmsf/lab-booking/issues"
+  },
+  "homepage": "https://github.com/clicmsf/lab-booking#readme",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Available lab sessions | LabSpace</title><link rel="stylesheet" href="/styles.css"></head>
+<body data-google="disabled" data-github="disabled"><main class="shell"><header class="topbar"><div><span class="eyebrow">LABSPACE / CAMPUS LABS</span><h1>Available lab sessions</h1></div><button id="logout" class="secondary" type="button">Sign out</button></header>
+<nav class="page-nav" aria-label="LabSpace"><a href="/events" aria-current="page">Available lab sessions</a><a href="/reservations">My bookings</a></nav>
+<div class="intro"><p class="subtitle">Find the right workspace, check live availability and book a workstation.</p></div>
+<div class="toolbar"><p id="message" class="message" role="status">Loading lab sessions...</p>
+<button id="retry" class="secondary" type="button">Refresh sessions</button></div><p id="error" class="error" role="alert" hidden></p>
+<section id="events" class="grid" aria-label="Available lab sessions" aria-busy="true"></section>
+<section id="poster-panel" class="panel" hidden><h2 id="editor-title">Publish a lab session</h2>
+<p>Enter lab session details or import them from a timetable image. Choosing “Suggest session details” sends the selected image to Google Gemini when configured.</p>
+<form id="poster-form"><label for="poster-image">Lab timetable image (PNG, JPEG or WebP, up to 2 MB)</label><input id="poster-image" type="file" accept="image/png,image/jpeg,image/webp"><button>Suggest session details</button></form>
+<p id="poster-message" role="status"></p>
+<form id="event-form">
+  <label for="draft-title">Session name</label><input id="draft-title" maxlength="160" required>
+  <label for="draft-date">Date and time (your local time)</label><input id="draft-date" type="datetime-local" step="1" required>
+  <label for="draft-location">Lab location</label><input id="draft-location" list="venues" maxlength="160" required>
+  <datalist id="venues"><option value="TU Sofia, Building 1"><option value="TU Sofia, Library"><option value="Online"></datalist>
+  <label for="draft-capacity">Available workstations</label><input id="draft-capacity" type="number" min="1" max="10000" required>
+  <button id="save-event" type="submit">Publish session</button>
+  <button id="cancel-edit" class="secondary" type="button" hidden>Cancel editing</button>
+  <p id="editor-message" class="message" role="status"></p>
+</form></section>
+<section class="panel provider-options">
+  <h2>Sign-in settings</h2>
+  <form class="google-option" action="/api/auth/google/link" method="post"><button class="secondary">Link Google account</button></form>
+  <form class="github-option" action="/api/auth/github/link" method="post"><button class="secondary">Link GitHub account</button></form>
+  <p>Use a verified provider email that matches your LabSpace account.</p>
+  <p id="provider-message" role="status" hidden></p>
+</section>
+<footer>LabSpace - Your bookings stay with your account.</footer></main><script src="/events-client.mjs" type="module"></script></body></html>
